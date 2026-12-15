@@ -178,7 +178,8 @@ jobs:
 
           EC2_PORT="${EC2_PORT:-22}"
           REMOTE_APP_DIR="${EC2_APP_DIR:-/opt/teladan-porto}"
-          SERVER_NAME="${EC2_SERVER_NAME:-muelsm.site}"
+          SERVER_NAME="$(printf '%s' "${EC2_SERVER_NAME:-muelsm.site}" | tr -s ' ,' ',' | sed 's/^,//; s/,$//')"
+          PRIMARY_FALLBACK_SERVER="${SERVER_NAME%%,*}"
           NGINX_CONF="${EC2_NGINX_CONF:-/etc/nginx/sites-available/muelsm.site}"
           BLUE_PORT="${EC2_BLUE_PORT:-8081}"
           GREEN_PORT="${EC2_GREEN_PORT:-8082}"
@@ -188,7 +189,7 @@ jobs:
           POSTGRES_DB="${PROD_POSTGRES_DB:-teladan_portfolio}"
           POSTGRES_USER="${PROD_POSTGRES_USER:-teladan_portfolio}"
           POSTGRES_PASSWORD="${PROD_POSTGRES_PASSWORD:-}"
-          CORS_ORIGIN="${PROD_CORS_ORIGIN:-https://$SERVER_NAME,https://www.$SERVER_NAME}"
+          CORS_ORIGIN="${PROD_CORS_ORIGIN:-https://$PRIMARY_FALLBACK_SERVER,https://www.$PRIMARY_FALLBACK_SERVER}"
           COOKIE_SECRET="${PROD_COOKIE_SECRET:-}"
           SESSION_SECRET="${PROD_SESSION_SECRET:-}"
           ADMIN_EMAIL="${PROD_ADMIN_EMAIL:-}"
@@ -363,9 +364,9 @@ jobs:
             sleep 2
           done
 
-          PRIMARY_SERVER_NAME="${SERVER_NAME%% *}"
-          SERVER_NAMES="$SERVER_NAME"
-          if [ "$SERVER_NAME" = "$PRIMARY_SERVER_NAME" ] && [ "$PRIMARY_SERVER_NAME" != "_" ]; then
+          SERVER_NAMES="$(printf '%s' "$SERVER_NAME" | tr ',' ' ' | tr -s ' ' | sed 's/^ //; s/ $//')"
+          PRIMARY_SERVER_NAME="${SERVER_NAMES%% *}"
+          if [ "$SERVER_NAMES" = "$PRIMARY_SERVER_NAME" ] && [ "$PRIMARY_SERVER_NAME" != "_" ]; then
             SERVER_NAMES="$PRIMARY_SERVER_NAME www.$PRIMARY_SERVER_NAME"
           fi
 
