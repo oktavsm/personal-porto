@@ -26,6 +26,7 @@ const mimeByExtension: Record<string, string> = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".avif": "image/avif",
   ".gif": "image/gif",
   ".pdf": "application/pdf",
   ".mp3": "audio/mpeg",
@@ -408,16 +409,23 @@ async function main() {
     });
 
     const existingExperienceMediaCount = await prisma.experienceMedia.count({ where: { experienceId: saved.id } });
-    if (experience.image && existingExperienceMediaCount === 0) {
-      const asset = await ensureSeedMedia(experience.image, `${experience.title} documentation`);
-      await prisma.experienceMedia.create({
-        data: {
-          experienceId: saved.id,
-          mediaAssetId: asset.id,
-          kind: "cover",
-          sortOrder: 0,
-        },
-      });
+    const experienceImages = experience.images && experience.images.length > 0
+      ? experience.images
+      : experience.image
+        ? [experience.image]
+        : [];
+    if (experienceImages.length > 0 && existingExperienceMediaCount === 0) {
+      for (const [mediaIndex, image] of experienceImages.entries()) {
+        const asset = await ensureSeedMedia(image, `${experience.title} documentation`);
+        await prisma.experienceMedia.create({
+          data: {
+            experienceId: saved.id,
+            mediaAssetId: asset.id,
+            kind: mediaIndex === 0 ? "cover" : "gallery",
+            sortOrder: mediaIndex,
+          },
+        });
+      }
     }
   }
 

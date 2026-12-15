@@ -41,7 +41,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/oktavsm/predictive-autoscaling-mlops",
     },
-    images: [],
+    images: [media.mlopsOverviewDark, media.mlopsGrafanaDrift, media.mlopsMlflowRegistry],
     learnings: [
       "Time-series request forecasting for proactive autoscaling",
       "End-to-end MLOps tracking with MLflow and DVC",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
       github: "https://github.com/waste-not-app/waste-not-android",
       download: "https://waste-not.bccdev.id/apk/",
     },
-    images: [],
+    images: [media.wastenotLanding, media.wastenotDesignSystem, media.wastenotAndroidHome, media.wastenotAndroidAiScan],
     learnings: [
       "Offline-first Android architecture with Room and WorkManager",
       "CameraX capture integrated with YOLO and Gemini inference services",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       demo: "https://agy-tern.oktaavsm.xyz",
       github: "https://github.com/oktavsm/agy-tern",
     },
-    images: [],
+    images: [media.agyTernConversation, media.agyTernReady, media.agyTernApproval],
     learnings: [
       "Protocol-driven terminal UI design over ACP",
       "Streaming output, diff rendering, and interactive approval flows",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     links: {
       demo: "https://icn-lms.mhqif.my.id/praktikum/",
     },
-    images: [],
+    images: [media.icnLmsLive],
     learnings: [
       "Shipping internal academic operations tools for real lab workflows",
       "Blue-green containerized deployment and CSP hardening",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/oktavsm/uap-pkt-autograder",
     },
-    images: [],
+    images: [media.uapPktAutograder],
     learnings: [
       "Parsing and semantically grading network topology artifacts offline",
       "Designing practical grading tools for teaching assistants",
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/oktavsm/zapfast-mcp",
     },
-    images: [],
+    images: [media.zapfastSocialCard, media.zapfastDesktop],
     learnings: [
       "Building safe read-only MCP tool servers in Rust",
       "Designing structured search and summary primitives for LLM agents",
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/oktavsm/agent-conventions",
     },
-    images: [],
+    images: [media.agentConventionsRepo],
     learnings: [
       "Standardizing cross-agent workflows and skill taxonomies",
       "Semantic retrieval for developer tooling catalogs",
@@ -428,7 +428,7 @@ export const projects: Project[] = [
     links: {
       github: "https://github.com/oktavsm/youtube-auto-skip-ads",
     },
-    images: [],
+    images: [media.youtubeAutoSkipAds],
     learnings: ["Manifest V3 extension architecture", "Resilient DOM observation"],
   },
 ];

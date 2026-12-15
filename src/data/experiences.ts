@@ -12,6 +12,7 @@ export type Experience = {
   reflection: string;
   values: string[];
   image?: string;
+  images?: string[];
 };
 
 export const experiences: Experience[] = [
@@ -35,6 +36,8 @@ export const experiences: Experience[] = [
     reflection:
       "Working on a real CRM taught me that clean architecture and predictable UI standards matter just as much as shipping new features.",
     values: ["Structure", "Usefulness", "Stability"],
+    image: media.uniflowCrmDashboard,
+    images: [media.uniflowCrmDashboard],
   },
   {
     slug: "gep-beacon-singapore",
@@ -56,6 +59,13 @@ export const experiences: Experience[] = [
     reflection:
       "Stepping into international spaces pushed me to articulate my work clearly and connect local engineering problems to global standards.",
     values: ["Perseverance", "Social Intelligence", "Usefulness"],
+    image: media.gepSingaporeGroup,
+    images: [
+      media.gepSingaporeGroup,
+      media.gepSingaporeWorkshop,
+      media.gepSingaporePrototype,
+      media.apieCamp,
+    ],
   },
   {
     slug: "pld-ub-volunteer",
@@ -194,6 +204,8 @@ export const experiences: Experience[] = [
     reflection:
       "Competitive programming trained me to break unclear problems into smaller logical steps.",
     values: ["Structure", "Perseverance"],
+    image: media.bccOprec2025,
+    images: [media.bccOprec2025, media.bccLogo],
   },
   {
     slug: "sman-sampit-tutor",
