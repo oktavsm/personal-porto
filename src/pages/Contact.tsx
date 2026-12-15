@@ -1,9 +1,13 @@
 import { ExternalLink, Github, Instagram, Linkedin, Mail } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { SectionHeader } from "../components/SectionHeader";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicContactLink } from "../lib/publicApi";
+
+const XpContact = lazy(() => import("../experience/pages/XpContact"));
 
 const fallbackContacts: PublicContactLink[] = [
   {
@@ -30,6 +34,18 @@ function ContactIcon({ type }: { type: string }) {
 }
 
 export function Contact() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpContact />
+      </Suspense>
+    );
+  }
+  return <LegacyContact />;
+}
+
+function LegacyContact() {
   const [apiContacts, setApiContacts] = useState<PublicContactLink[] | null>(null);
   const contacts = apiContacts && apiContacts.length > 0 ? apiContacts : fallbackContacts;
 

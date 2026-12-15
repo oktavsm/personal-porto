@@ -1,0 +1,15 @@
+export const XP_COPY = {
+  brandName: "Oktavianus Samuel",
+  loaderText: "Bringing the core server online",
+  hintText: "Scroll, swipe or use the arrow keys",
+  menuPagesHeading: "Pages",
+  menuChaptersHeading: "The story, chapter by chapter",
+  docModeEnter: "Read as one long page",
+  docModeExit: "Return to chapters",
+  tapToPlay: "Tap again to play",
+  photoCaptionNow: "Now",
+  pieceCounter: (current: number, total: number) => `Piece ${current} of ${total}`,
+  stagePrefix: (n: number) => `STAGE ${n}`,
+  backToStory: "Back to the story",
+  viewProjects: "View projects",
+} as const;

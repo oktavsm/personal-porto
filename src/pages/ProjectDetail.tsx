@@ -1,11 +1,14 @@
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { FormattedText } from "../components/FormattedText";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { projects, type Project } from "../data/projects";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicProject } from "../lib/publicApi";
+
+const XpProjectDetail = lazy(() => import("../experience/pages/XpProjectDetail"));
 
 function mapPublicProject(project: PublicProject, staticProject?: Project): Project {
   return {
@@ -31,6 +34,18 @@ function mapPublicProject(project: PublicProject, staticProject?: Project): Proj
 }
 
 export function ProjectDetail() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpProjectDetail />
+      </Suspense>
+    );
+  }
+  return <LegacyProjectDetail />;
+}
+
+function LegacyProjectDetail() {
   const { slug } = useParams();
   const staticProject = projects.find((item) => item.slug === slug);
   const [apiProject, setApiProject] = useState<PublicProject | null>(null);

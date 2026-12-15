@@ -1,0 +1,108 @@
+.rail {
+  position: fixed;
+  z-index: 25;
+  right: var(--gutter-r);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 64px;
+  height: min(70vh, 620px);
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .rail {
+    display: block;
+  }
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.track {
+  stroke: rgb(242 240 234 / 0.2);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.travel {
+  stroke: var(--signal);
+  stroke-width: 2;
+  fill: none;
+}
+
+.stop {
+  position: absolute;
+  transform: translate(50%, -50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.stop::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid rgb(242 240 234 / 0.48);
+  transition: transform 0.35s var(--ease-out), background 0.3s ease, border-color 0.3s ease;
+}
+
+.stop.passed::before {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.stop.current::before {
+  transform: scale(1.65);
+  background: var(--surface);
+  border-color: var(--signal);
+  border-width: 2px;
+}
+
+.stop:hover::before,
+.stop:focus-visible::before {
+  transform: scale(1.85);
+}
+
+.label {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translate(8px, -50%);
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--c-ink-900);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.38s var(--ease-out);
+}
+
+.stop:hover .label,
+.stop:focus-visible .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.labelNum {
+  color: var(--text-muted);
+  margin-right: 8px;
+  font-variant-numeric: tabular-nums;
+}

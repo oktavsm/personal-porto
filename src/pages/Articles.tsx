@@ -1,7 +1,11 @@
 import { BookOpen, Search, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ArticleCard } from "../components/ArticleCard";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicArticle } from "../lib/publicApi";
+
+const XpArticles = lazy(() => import("../experience/pages/XpArticles"));
 
 const fallbackCategories = [
   "All",
@@ -16,6 +20,18 @@ const fallbackCategories = [
 ];
 
 export function Articles() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpArticles />
+      </Suspense>
+    );
+  }
+  return <LegacyArticles />;
+}
+
+function LegacyArticles() {
   const [articles, setArticles] = useState<PublicArticle[]>([]);
   const [categories, setCategories] = useState(fallbackCategories);
   const [loading, setLoading] = useState(true);

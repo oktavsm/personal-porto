@@ -803,7 +803,7 @@ function MediaSelectionPreview({
 
   return (
     <div className="admin-media-preview">
-      {asset.mimeType.startsWith("image/") ? <img src={asset.publicUrl} alt={asset.originalName} /> : <FileText size={18} />}
+      {asset.mimeType.startsWith("image/") ? <img src={asset.publicUrl} alt={asset.originalName} loading="lazy" decoding="async" /> : <FileText size={18} />}
       <span>{asset.originalName}</span>
       <button className="icon-btn" type="button" aria-label={`Clear ${asset.originalName}`} onClick={onClear}>
         <X size={14} />
@@ -884,7 +884,7 @@ function GalleryMediaPickerModal({
                 onClick={() => toggleAsset(asset.id)}
               >
                 <span className="admin-media-picker-thumb">
-                  <img src={asset.publicUrl} alt={asset.originalName} />
+                  <img src={asset.publicUrl} alt={asset.originalName} loading="lazy" decoding="async" />
                   {selected ? (
                     <span className="admin-media-picker-check">
                       <Check size={16} />
@@ -1923,64 +1923,126 @@ export function Admin() {
     setMediaPickerTarget(null);
   }
 
-  async function loadAdminData() {
-    const [certificationResponse, systemResponse, coreNodeResponse, contactResponse, categoryResponse, mediaResponse, resumeResponse, projectResponse, experienceResponse, musicResponse, pagesResponse, articlesResponse, themeResponse, contextResponse, auditResponse] = await Promise.allSettled([
-      adminApi.certifications(),
-      adminApi.systems(),
-      adminApi.coreNodes(),
-      adminApi.contact(),
-      adminApi.categories(),
-      adminApi.media(),
-      adminApi.resume(),
-      adminApi.projects(),
-      adminApi.experiences(),
-      adminApi.music(),
-      adminApi.pages(),
-      adminApi.articles(),
-      adminApi.getTheme(),
-      adminApi.contexts(),
-      adminApi.auditLogs({ limit: 50 }),
-    ]);
+  type AdminDomain =
+    | "certifications"
+    | "systems"
+    | "coreNodes"
+    | "contacts"
+    | "categories"
+    | "media"
+    | "resume"
+    | "projects"
+    | "experiences"
+    | "music"
+    | "pages"
+    | "articles"
+    | "theme"
+    | "contexts"
+    | "audit";
 
-    if (certificationResponse.status === "fulfilled") setCertifications(certificationResponse.value.data);
-    if (systemResponse.status === "fulfilled") setSystems(systemResponse.value.data);
-    if (coreNodeResponse.status === "fulfilled") setCoreNodes(coreNodeResponse.value.data);
-    if (contactResponse.status === "fulfilled") setContacts(contactResponse.value.data);
-    if (categoryResponse.status === "fulfilled") setCategories(categoryResponse.value.data);
-    if (mediaResponse.status === "fulfilled") setMediaAssets(mediaResponse.value.data);
-    if (resumeResponse.status === "fulfilled") setResumeVersions(resumeResponse.value.data);
-    if (projectResponse.status === "fulfilled") setProjects(projectResponse.value.data);
-    if (experienceResponse.status === "fulfilled") setExperiences(experienceResponse.value.data);
-    if (musicResponse.status === "fulfilled") setMusicTracks(musicResponse.value.data);
-    if (pagesResponse.status === "fulfilled") {
-      setSitePages(pagesResponse.value.data);
-      setSelectedPageSlug((current) => pagesResponse.value.data.some((page) => page.slug === current) ? current : pagesResponse.value.data[0]?.slug ?? "home");
-    }
-    if (articlesResponse.status === "fulfilled") setArticles(articlesResponse.value.data);
-    if (themeResponse.status === "fulfilled") {
-      setThemeData(themeResponse.value.data);
-      setThemeDefaults(themeResponse.value.defaults);
-      setThemeForm(themeResponse.value.data);
-    }
-    if (contextResponse.status === "fulfilled") {
-      setContexts(contextResponse.value.data);
-      setContextForm({
-        portfolio: contextResponse.value.data.portfolio.manualMarkdown,
-        article: contextResponse.value.data.article.manualMarkdown,
-      });
-      setContextMode({
-        portfolio: contextResponse.value.data.portfolio.mode,
-        article: contextResponse.value.data.article.mode,
-      });
-    }
-    if (auditResponse.status === "fulfilled") setAuditLogs(auditResponse.value.data);
+  const allAdminDomains: AdminDomain[] = [
+    "certifications",
+    "systems",
+    "coreNodes",
+    "contacts",
+    "categories",
+    "media",
+    "resume",
+    "projects",
+    "experiences",
+    "music",
+    "pages",
+    "articles",
+    "theme",
+    "contexts",
+    "audit",
+  ];
 
-    const failures = [certificationResponse, systemResponse, contactResponse, categoryResponse, mediaResponse, resumeResponse, projectResponse, experienceResponse, musicResponse, pagesResponse, articlesResponse, contextResponse, auditResponse].filter(
-      (response) => response.status === "rejected",
-    );
-    if (failures.length > 0) {
+  async function loadAdminDomains(domains: AdminDomain[] = allAdminDomains) {
+    const requested = new Set(domains);
+    const loaders: Partial<Record<AdminDomain, () => Promise<void>>> = {
+      certifications: async () => {
+        const res = await adminApi.certifications();
+        setCertifications(res.data);
+      },
+      systems: async () => {
+        const res = await adminApi.systems();
+        setSystems(res.data);
+      },
+      coreNodes: async () => {
+        const res = await adminApi.coreNodes();
+        setCoreNodes(res.data);
+      },
+      contacts: async () => {
+        const res = await adminApi.contact();
+        setContacts(res.data);
+      },
+      categories: async () => {
+        const res = await adminApi.categories();
+        setCategories(res.data);
+      },
+      media: async () => {
+        const res = await adminApi.media();
+        setMediaAssets(res.data);
+      },
+      resume: async () => {
+        const res = await adminApi.resume();
+        setResumeVersions(res.data);
+      },
+      projects: async () => {
+        const res = await adminApi.projects();
+        setProjects(res.data);
+      },
+      experiences: async () => {
+        const res = await adminApi.experiences();
+        setExperiences(res.data);
+      },
+      music: async () => {
+        const res = await adminApi.music();
+        setMusicTracks(res.data);
+      },
+      pages: async () => {
+        const res = await adminApi.pages();
+        setSitePages(res.data);
+        setSelectedPageSlug((current) => (res.data.some((page) => page.slug === current) ? current : res.data[0]?.slug ?? "home"));
+      },
+      articles: async () => {
+        const res = await adminApi.articles();
+        setArticles(res.data);
+      },
+      theme: async () => {
+        const res = await adminApi.getTheme();
+        setThemeData(res.data);
+        setThemeDefaults(res.defaults);
+        setThemeForm(res.data);
+      },
+      contexts: async () => {
+        const res = await adminApi.contexts();
+        setContexts(res.data);
+        setContextForm({
+          portfolio: res.data.portfolio.manualMarkdown,
+          article: res.data.article.manualMarkdown,
+        });
+        setContextMode({
+          portfolio: res.data.portfolio.mode,
+          article: res.data.article.mode,
+        });
+      },
+      audit: async () => {
+        const res = await adminApi.auditLogs({ limit: 50 });
+        setAuditLogs(res.data);
+      },
+    };
+
+    const tasks = [...requested].map((domain) => loaders[domain]?.() ?? Promise.resolve());
+    const results = await Promise.allSettled(tasks);
+    if (results.some((result) => result.status === "rejected")) {
       setNotice("Some admin data could not be loaded. Try refresh data.");
     }
+  }
+
+  async function loadAdminData() {
+    await loadAdminDomains(allAdminDomains);
   }
 
   useEffect(() => {
@@ -2071,7 +2133,7 @@ export function Admin() {
         await adminApi.createCertification(payload);
       }
       resetCertificationForm();
-      await loadAdminData();
+      await loadAdminDomains(["certifications"]);
       setNotice(editingCertificationId ? "Certification updated." : "Certification added.");
       setEditingCertificationId(null);
     } catch (error) {
@@ -2092,7 +2154,7 @@ export function Admin() {
         await adminApi.createSystem(systemForm);
       }
       resetSystemForm();
-      await loadAdminData();
+      await loadAdminDomains(["systems"]);
       setNotice(editingSystemId ? "Live system updated." : "Live system added.");
       setEditingSystemId(null);
     } catch (error) {
@@ -2113,7 +2175,7 @@ export function Admin() {
         await adminApi.createCoreNode(coreNodeForm);
       }
       resetCoreNodeForm();
-      await loadAdminData();
+      await loadAdminDomains(["coreNodes"]);
       setNotice(editingCoreNodeId ? "Core node updated." : "Core node added.");
       setEditingCoreNodeId(null);
     } catch (error) {
@@ -2134,7 +2196,7 @@ export function Admin() {
         await adminApi.createContact(contactForm);
       }
       resetContactForm();
-      await loadAdminData();
+      await loadAdminDomains(["contacts"]);
       setNotice(editingContactId ? "Contact link updated." : "Contact link added.");
       setEditingContactId(null);
     } catch (error) {
@@ -2155,7 +2217,7 @@ export function Admin() {
         await adminApi.createCategory(categoryForm);
       }
       resetCategoryForm();
-      await loadAdminData();
+      await loadAdminDomains(["categories"]);
       setNotice(editingCategoryId ? "Category updated." : "Category added.");
       setEditingCategoryId(null);
     } catch (error) {
@@ -2183,7 +2245,7 @@ export function Admin() {
         await adminApi.createProject(payload);
       }
       resetProjectForm();
-      await loadAdminData();
+      await loadAdminDomains(["projects"]);
       setNotice(editingProjectId ? "Project updated." : "Project added.");
       setEditingProjectId(null);
     } catch (error) {
@@ -2212,7 +2274,7 @@ export function Admin() {
         await adminApi.createExperience(payload);
       }
       resetExperienceForm();
-      await loadAdminData();
+      await loadAdminDomains(["experiences"]);
       setNotice(wasEditing ? "Experience updated." : "Experience added.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to save experience.");
@@ -2233,7 +2295,7 @@ export function Admin() {
         await adminApi.createMusic(musicForm);
       }
       resetMusicForm();
-      await loadAdminData();
+      await loadAdminDomains(["music"]);
       setNotice(wasEditing ? "Music track updated." : "Music track added.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to save music track.");
@@ -2260,7 +2322,7 @@ export function Admin() {
         sortOrder: pageSectionForm.sortOrder,
         isPublished: pageSectionForm.isPublished,
       });
-      await loadAdminData();
+      await loadAdminDomains(["pages"]);
       setNotice(`${selectedSitePage.title} section updated.`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to update page section.");
@@ -2304,7 +2366,7 @@ export function Admin() {
       }
 
       resetPageBlockForm();
-      await loadAdminData();
+      await loadAdminDomains(["pages"]);
       setNotice(wasEditing ? "Content block updated." : "Content block added.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to save content block.");
@@ -2322,7 +2384,7 @@ export function Admin() {
     setNotice(null);
     try {
       await adminApi.reorderPageBlocks(selectedSitePage.slug, selectedPageSection.key, { ids: nextItems.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["pages"]);
       setNotice("Content blocks reordered.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder content blocks.");
@@ -2347,7 +2409,7 @@ export function Admin() {
       setMediaAssets((current) => [...upload.data, ...current.filter((asset) => !uploadedIds.has(asset.id))]);
       setMediaFiles([]);
       event.currentTarget.reset();
-      void loadAdminData();
+      void loadAdminDomains(["media"]);
       setNotice(`${upload.data.length} media file${upload.data.length === 1 ? "" : "s"} uploaded.`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to upload media.");
@@ -2410,7 +2472,7 @@ export function Admin() {
       setResumeFile(null);
       setResumeForm(emptyResumeForm);
       event.currentTarget.reset();
-      void loadAdminData();
+      void loadAdminDomains(["resume", "media"]);
       setNotice("Resume uploaded and activated.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to create resume version.");
@@ -2425,7 +2487,7 @@ export function Admin() {
     try {
       const resume = await adminApi.activateResume(id);
       setResumeVersions((current) => current.map((version) => (version.id === id ? resume.data : { ...version, isActive: false })));
-      void loadAdminData();
+      void loadAdminDomains(["resume"]);
       setNotice("Resume activated.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to activate resume.");
@@ -2441,10 +2503,10 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderProjects({ ids: nextItems.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["projects"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder projects.");
-      await loadAdminData();
+      await loadAdminDomains(["projects"]);
     } finally {
       setSaving(false);
     }
@@ -2457,10 +2519,10 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderExperiences({ ids: nextItems.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["experiences"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder experiences.");
-      await loadAdminData();
+      await loadAdminDomains(["experiences"]);
     } finally {
       setSaving(false);
     }
@@ -2473,10 +2535,10 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderMusic({ ids: nextItems.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["music"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder music tracks.");
-      await loadAdminData();
+      await loadAdminDomains(["music"]);
     } finally {
       setSaving(false);
     }
@@ -2489,10 +2551,10 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderCertifications({ ids: nextItems.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["certifications"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder certifications.");
-      await loadAdminData();
+      await loadAdminDomains(["certifications"]);
     } finally {
       setSaving(false);
     }
@@ -2505,7 +2567,7 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderSystems({ ids: nextItems.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["systems"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder systems.");
     } finally {
@@ -2527,7 +2589,7 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderCoreNodes({ ids: newOrder.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["coreNodes"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder core nodes.");
     } finally {
@@ -2542,10 +2604,10 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderContact({ ids: nextItems.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["contacts"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder contact links.");
-      await loadAdminData();
+      await loadAdminDomains(["contacts"]);
     } finally {
       setSaving(false);
     }
@@ -2567,10 +2629,10 @@ export function Admin() {
     setSaving(true);
     try {
       await adminApi.reorderCategories({ ids: nextScopedCategories.map((item) => item.id) });
-      await loadAdminData();
+      await loadAdminDomains(["categories"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to reorder categories.");
-      await loadAdminData();
+      await loadAdminDomains(["categories"]);
     } finally {
       setSaving(false);
     }
@@ -2694,7 +2756,7 @@ export function Admin() {
         resetArticleForm();
       }
       clearArticleLocalDraft();
-      await loadAdminData();
+      await loadAdminDomains(["articles"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to save article.");
     } finally {
@@ -2718,7 +2780,7 @@ export function Admin() {
         await adminApi.unpublishArticle(id);
         setNotice("Article unpublished.");
       }
-      await loadAdminData();
+      await loadAdminDomains(["articles"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to change publish status.");
     } finally {
@@ -2732,7 +2794,7 @@ export function Admin() {
     try {
       await adminApi.duplicateArticle(id);
       setNotice("Article duplicated as draft.");
-      await loadAdminData();
+      await loadAdminDomains(["articles"]);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to duplicate.");
     } finally {
@@ -2990,7 +3052,7 @@ export function Admin() {
       const result = await adminApi.updateContext(kind, { manualMarkdown: contextForm[kind], mode: contextMode[kind] });
       setContextForm((current) => ({ ...current, [kind]: result.data.manualMarkdown }));
       setContextMode((current) => ({ ...current, [kind]: result.data.mode }));
-      await loadAdminData();
+      await loadAdminDomains(["contexts"]);
       setNotice(`${kind === "portfolio" ? "Chatbot" : "Article generator"} context updated.`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to save context.");
@@ -3274,9 +3336,24 @@ export function Admin() {
       if (deleteTarget.type === "article") await adminApi.deleteArticle(deleteTarget.id);
       if (deleteTarget.type === "category") await adminApi.deleteCategory(deleteTarget.id);
       if (deleteTarget.type === "pageBlock") await adminApi.deletePageBlock(deleteTarget.pageSlug, deleteTarget.sectionKey, deleteTarget.id);
+      const deletedType = deleteTarget.type;
+      const deletedLabel = deleteTarget.label;
       setDeleteTarget(null);
-      await loadAdminData();
-      setNotice(`${deleteTarget.label} removed.`);
+      const domainByDeleteType: Record<DeleteTarget["type"], AdminDomain> = {
+        certification: "certifications",
+        system: "systems",
+        coreNode: "coreNodes",
+        contact: "contacts",
+        media: "media",
+        project: "projects",
+        experience: "experiences",
+        music: "music",
+        article: "articles",
+        category: "categories",
+        pageBlock: "pages",
+      };
+      await loadAdminDomains([domainByDeleteType[deletedType]]);
+      setNotice(`${deletedLabel} removed.`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Failed to delete item.");
     } finally {
@@ -3357,6 +3434,8 @@ export function Admin() {
           ))}
         </div>
 
+        {activeTab === "overview" ? (
+          <>
         <div className="admin-stats" aria-label="Admin content summary">
           <div className="admin-stat">
             <span>Certifications</span>
@@ -3461,8 +3540,12 @@ export function Admin() {
             </div>
           ) : null}
         </Card>
+          </>
+        ) : null}
 
         <div className="admin-grid">
+          {activeTab === "projects" ? (
+            <>
           <Card className="admin-card-projects">
             <div className="admin-card-head">
               <h3>{editingProjectId ? "Edit project" : "New project"}</h3>
@@ -3616,7 +3699,11 @@ export function Admin() {
               {filteredProjects.length === 0 ? <p className="admin-empty">No projects matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "experiences" ? (
+            <>
           <Card className="admin-card-experiences">
             <div className="admin-card-head">
               <h3>{editingExperienceId ? "Edit experience" : "New experience"}</h3>
@@ -3764,7 +3851,11 @@ export function Admin() {
               {filteredExperiences.length === 0 ? <p className="admin-empty">No experiences matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "music" ? (
+            <>
           <Card className="admin-card-music">
             <div className="admin-card-head">
               <h3>{editingMusicId ? "Edit music track" : "New music track"}</h3>
@@ -3864,7 +3955,11 @@ export function Admin() {
               {filteredMusicTracks.length === 0 ? <p className="admin-empty">No music tracks matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "resume-media" ? (
+            <>
           <Card className="admin-card-resume-media">
             <div className="admin-card-head">
               <h3>Resume manager</h3>
@@ -4009,7 +4104,11 @@ export function Admin() {
               {filteredMediaAssets.length === 0 ? <p className="admin-empty">No media matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "certifications" ? (
+            <>
           <Card className="admin-card-certifications">
             <div className="admin-card-head">
               <h3>{editingCertificationId ? "Edit certification" : "New certification"}</h3>
@@ -4105,7 +4204,11 @@ export function Admin() {
               {filteredCertifications.length === 0 ? <p className="admin-empty">No certifications matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "systems" ? (
+            <>
           <Card className="admin-card-systems">
             <div className="admin-card-head">
               <h3>{editingSystemId ? "Edit live system" : "New live system"}</h3>
@@ -4196,7 +4299,11 @@ export function Admin() {
               {filteredSystems.length === 0 ? <p className="admin-empty">No live systems matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "core-nodes" ? (
+            <>
           <Card className="admin-card-core-nodes">
             <div className="admin-card-head">
               <h3>{editingCoreNodeId ? "Edit core node" : "New core node"}</h3>
@@ -4285,7 +4392,11 @@ export function Admin() {
               {filteredCoreNodes.length === 0 ? <p className="admin-empty">No core nodes matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "contacts" ? (
+            <>
           <Card className="admin-card-contacts">
             <div className="admin-card-head">
               <h3>{editingContactId ? "Edit contact link" : "New contact link"}</h3>
@@ -4369,7 +4480,11 @@ export function Admin() {
               {filteredContacts.length === 0 ? <p className="admin-empty">No contact links matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "categories" ? (
+            <>
           <Card className="admin-card-categories">
             <div className="admin-card-head">
               <h3>{editingCategoryId ? "Edit category" : "New category"}</h3>
@@ -4468,7 +4583,11 @@ export function Admin() {
               {filteredCategories.length === 0 ? <p className="admin-empty">No categories matched this search.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
 
+          {activeTab === "pages" ? (
+            <>
           <Card className="admin-card-pages">
             <div className="admin-card-head">
               <h3>{editingPageSectionKey ? "Edit page copy" : "Choose page copy"}</h3>
@@ -4872,6 +4991,11 @@ export function Admin() {
               {selectedSitePage && selectedSitePage.sections.length === 0 ? <p className="admin-empty">No sections found for this page.</p> : null}
             </div>
           </Card>
+            </>
+          ) : null}
+
+          {activeTab === "articles" ? (
+            <>
         {/* ─── Articles Tab ─────────────────────────────────────────────────── */}
           <Card className="admin-card-articles">
             <div className="admin-card-head">
@@ -5317,10 +5441,13 @@ export function Admin() {
               {articles.length === 0 && <p className="admin-empty">No articles yet. Create your first one!</p>}
             </div>
           </Card>
+            </>
+          ) : null}
         </div>
 
         {/* ─── Contexts Tab ─────────────────────────────────────────────────── */}
-        <div className={`admin-grid${activeTab === "contexts" ? "" : " admin-hidden"}`}>
+        {activeTab === "contexts" ? (
+        <div className="admin-grid">
           <Card className="admin-card-contexts">
             <div className="admin-card-head">
               <div>
@@ -5449,15 +5576,17 @@ export function Admin() {
             </form>
           </Card>
         </div>
+        ) : null}
 
         {/* ─── Theme Tab ────────────────────────────────────────────────────── */}
-        <div className={`admin-grid${activeTab === "theme" ? "" : " admin-hidden"}`}>
+        {activeTab === "theme" ? (
+        <div className="admin-grid">
           <Card className="admin-card-theme">
             <div className="admin-card-head">
               <h3><Palette size={18} /> Theme Studio</h3>
             </div>
             <p style={{ color: "var(--muted)", fontSize: 14, marginBottom: 20 }}>
-              Customize color, reading width, spacing, and typography tokens. Preview applies locally; save keeps it for visitors.
+              Customize color, reading width, spacing, and typography tokens. Applies to article pages. Preview applies locally; save keeps it for visitors.
             </p>
             <form className="admin-form theme-form" onSubmit={handleSaveTheme} id="theme-form">
               <div className="theme-preset-row">
@@ -5545,8 +5674,10 @@ export function Admin() {
             </form>
           </Card>
         </div>
+        ) : null}
 
-        <div className={`admin-grid${activeTab === "security" ? "" : " admin-hidden"}`}>
+        {activeTab === "security" ? (
+        <div className="admin-grid">
           <Card className="admin-card-security">
             <div className="admin-card-head">
               <h3><KeyRound size={18} /> Admin Security</h3>
@@ -5603,12 +5734,14 @@ export function Admin() {
             </div>
           </Card>
         </div>
+        ) : null}
 
-        <div className={`admin-grid${activeTab === "audit" ? "" : " admin-hidden"}`}>
+        {activeTab === "audit" ? (
+        <div className="admin-grid">
           <Card className="admin-card-audit">
             <div className="admin-card-head">
               <h3><History size={18} /> Recent Admin Activity</h3>
-              <button className="btn btn-compact" type="button" onClick={() => void loadAdminData()}>
+              <button className="btn btn-compact" type="button" onClick={() => void loadAdminDomains(["audit"])}>
                 <RefreshCw size={14} /> Refresh
               </button>
             </div>
@@ -5639,6 +5772,7 @@ export function Admin() {
             </div>
           </Card>
         </div>
+        ) : null}
 
         <div className="actions with-space">
           <Button to="/">Back to portfolio</Button>

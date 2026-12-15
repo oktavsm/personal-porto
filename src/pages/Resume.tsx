@@ -1,13 +1,29 @@
 import { Download, ExternalLink } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { SectionHeader } from "../components/SectionHeader";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
 import { certifications } from "../data/certifications";
 import { media } from "../data/media";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicCertification } from "../lib/publicApi";
 
+const XpResume = lazy(() => import("../experience/pages/XpResume"));
+
 export function Resume() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpResume />
+      </Suspense>
+    );
+  }
+  return <LegacyResume />;
+}
+
+function LegacyResume() {
   const [apiCertifications, setApiCertifications] = useState<PublicCertification[] | null>(null);
   const [resumeUrl, setResumeUrl] = useState(media.cv);
 

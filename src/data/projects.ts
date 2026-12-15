@@ -25,6 +25,176 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "predictive-autoscaling-mlops",
+    title: "Predictive Autoscaling MLOps",
+    category: "AI",
+    priority: "Flagship",
+    summary:
+      "A cloud-native predictive Kubernetes autoscaling platform that forecasts request rates 60 seconds ahead to mitigate pod cold-start latency.",
+    problem:
+      "Reactive Kubernetes HPA scales only after resource utilization spikes, causing latency degradation while new pods boot and warm up.",
+    solution:
+      "An end-to-end MLOps pipeline streaming Prometheus telemetry through MLflow, DVC, and a FastAPI inference service to drive proactive Kubernetes scaling policies benchmarked against reactive HPA with k6.",
+    role: ["MLOps Engineer", "Cloud & Kubernetes Researcher"],
+    status: "In Development",
+    techStack: ["Python", "Kubernetes", "Prometheus", "Grafana", "MLflow", "DVC", "FastAPI", "MinIO", "k6"],
+    links: {
+      github: "https://github.com/oktavsm/predictive-autoscaling-mlops",
+    },
+    images: [],
+    learnings: [
+      "Time-series request forecasting for proactive autoscaling",
+      "End-to-end MLOps tracking with MLflow and DVC",
+      "Multi-node Kubernetes observability and k6 load benchmarking",
+    ],
+  },
+  {
+    slug: "wastenot",
+    title: "WasteNot",
+    ecosystem: "WasteNot",
+    category: "Android",
+    priority: "Flagship",
+    summary:
+      "An AI-assisted 3R waste-tracking Android app with offline-first persistence, background sync, and a Go + YOLO/Gemini backend ecosystem.",
+    problem:
+      "Daily waste sorting and tracking is hard to sustain when users cannot quickly identify waste categories or log items offline.",
+    solution:
+      "A Jetpack Compose Android app featuring CameraX AI waste scanning, Room offline storage, WorkManager sync, and a companion web landing and APK distribution site backed by a Go API and Python YOLO/Gemini pipeline.",
+    role: ["Android Developer", "Full-stack Contributor"],
+    status: "Deployed",
+    techStack: ["Kotlin", "Jetpack Compose", "CameraX", "Room", "WorkManager", "Retrofit", "Go", "Python", "YOLO", "Gemini API", "React", "TypeScript"],
+    links: {
+      demo: "https://waste-not.bccdev.id/",
+      github: "https://github.com/waste-not-app/waste-not-android",
+      download: "https://waste-not.bccdev.id/apk/",
+    },
+    images: [],
+    learnings: [
+      "Offline-first Android architecture with Room and WorkManager",
+      "CameraX capture integrated with YOLO and Gemini inference services",
+      "Coordinating Android, Go API, Python AI, and React web deliverables",
+    ],
+  },
+  {
+    slug: "agy-tern",
+    title: "agy-tern",
+    category: "Utility",
+    priority: "Flagship",
+    summary:
+      "A native Tern terminal frontend for the official Antigravity CLI over Agent Client Protocol with streaming replies, diffs, and interactive approvals.",
+    problem:
+      "Working with agentic coding CLIs over raw terminal output makes reviewing diffs, tool approvals, and task plans noisy and harder to scan.",
+    solution:
+      "An open-source native terminal interface speaking Agent Client Protocol (ACP) and Tern Surface Protocol, with automated GitHub Releases and checksum-verified updates.",
+    role: ["Creator", "Maintainer"],
+    status: "Deployed",
+    techStack: ["TypeScript", "Node.js", "ACP", "Tern Surface Protocol", "GitHub Actions"],
+    links: {
+      demo: "https://agy-tern.oktaavsm.xyz",
+      github: "https://github.com/oktavsm/agy-tern",
+    },
+    images: [],
+    learnings: [
+      "Protocol-driven terminal UI design over ACP",
+      "Streaming output, diff rendering, and interactive approval flows",
+      "Automated checksum-verified GitHub release pipelines",
+    ],
+  },
+  {
+    slug: "icn-practicum-hub",
+    title: "Lab ICN Practicum Hub",
+    ecosystem: "ICN Lab",
+    category: "Web",
+    priority: "Featured",
+    summary:
+      "A centralized practicum management platform built for the Education Division of ICN Laboratory at FILKOM UB.",
+    problem:
+      "Practicum schedules, modules, assistant coordination, and student workflows were spread across separate spreadsheets and channels.",
+    solution:
+      "A SvelteKit and TypeScript web platform consolidating practicum resources, course operations, and lab workflows under a single hub.",
+    role: ["Web Developer", "Education Division Staff"],
+    status: "Deployed",
+    techStack: ["TypeScript", "SvelteKit", "Docker", "Nginx", "Cloudflare"],
+    links: {
+      demo: "https://icn-lms.mhqif.my.id/praktikum/",
+    },
+    images: [],
+    learnings: [
+      "Shipping internal academic operations tools for real lab workflows",
+      "Blue-green containerized deployment and CSP hardening",
+    ],
+  },
+  {
+    slug: "uap-pkt-autograder",
+    title: "UAP Packet Tracer Autograder",
+    ecosystem: "ICN Lab",
+    category: "Networking",
+    priority: "Featured",
+    summary:
+      "An offline semantic autograder for Cisco Packet Tracer (.pkt/.pka/.zip) exam submissions with CLI, CSV export, and web workbench.",
+    problem:
+      "Manually inspecting dozens of Packet Tracer topologies, routing tables, VLANs, and ACL configs during lab exams is slow and prone to grading inconsistency.",
+    solution:
+      "A Python semantic grader that parses Packet Tracer submissions offline, validates network configurations against rubrics, exports CSV gradebooks, and offers a browser workbench for lab assistants.",
+    role: ["Creator", "Networking Lab Tooling Developer"],
+    status: "Deployed",
+    techStack: ["Python", "Cisco Packet Tracer", "CLI", "Web Workbench", "CSV"],
+    links: {
+      github: "https://github.com/oktavsm/uap-pkt-autograder",
+    },
+    images: [],
+    learnings: [
+      "Parsing and semantically grading network topology artifacts offline",
+      "Designing practical grading tools for teaching assistants",
+    ],
+  },
+  {
+    slug: "zapfast-mcp",
+    title: "ZapFast MCP",
+    category: "Automation",
+    priority: "Featured",
+    summary:
+      "A read-only Model Context Protocol (MCP) server written in Rust for querying, searching, and summarizing local ZapFast WhatsApp archives.",
+    problem:
+      "AI coding and productivity agents lack safe, structured, local-first read access to archived WhatsApp conversations.",
+    solution:
+      "A fast Rust MCP server exposing read-only search, message inspection, and activity summary tools over local ZapFast databases without touching live messaging credentials.",
+    role: ["Creator", "Rust Developer"],
+    status: "Deployed",
+    techStack: ["Rust", "MCP", "SQLite", "CLI"],
+    links: {
+      github: "https://github.com/oktavsm/zapfast-mcp",
+    },
+    images: [],
+    learnings: [
+      "Building safe read-only MCP tool servers in Rust",
+      "Designing structured search and summary primitives for LLM agents",
+    ],
+  },
+  {
+    slug: "agent-conventions",
+    title: "Agent Conventions",
+    category: "Utility",
+    priority: "Featured",
+    summary:
+      "An opinionated engineering framework and skill management toolkit for AI coding agents across Codex, Claude Code, and Antigravity.",
+    problem:
+      "Managing reusable skills, conventions, and repo onboarding consistently across multiple AI coding agents causes drift and duplication.",
+    solution:
+      "A unified Python framework providing a 3-tier skill library, semantic skill discovery, and automated project onboarding conventions.",
+    role: ["Creator", "Maintainer"],
+    status: "Deployed",
+    techStack: ["Python", "CLI", "RAG Embeddings", "Automation"],
+    links: {
+      github: "https://github.com/oktavsm/agent-conventions",
+    },
+    images: [],
+    learnings: [
+      "Standardizing cross-agent workflows and skill taxonomies",
+      "Semantic retrieval for developer tooling catalogs",
+    ],
+  },
+  {
     slug: "titipin-web",
     title: "Titipin Web",
     ecosystem: "Titipin",
@@ -75,14 +245,14 @@ export const projects: Project[] = [
     category: "Automation",
     priority: "Flagship",
     summary:
-      "A WhatsApp-based assistant that routes reminders, academic updates, calendar tasks, and AI chat into one personal workflow.",
+      "A Dockerized WhatsApp AI assistant orchestrating 16 n8n workflows with PostgreSQL conversation memory, multimodal input, calendar actions, academic alerts, and automated error notifications.",
     problem:
       "Student life requires checking email, LMS, SIAM, attendance, and calendar updates manually across many platforms.",
     solution:
-      "A set of n8n workflows connected to WhatsApp, Gemini, and custom services to reduce repeated manual checking.",
+      "A self-hosted suite of 16 n8n workflows connected to WhatsApp, Gemini, and PostgreSQL for contextual memory, multimodal handling, scheduling, and proactive error alerting.",
     role: ["Owner", "Automation Developer"],
-    status: "In Development",
-    techStack: ["n8n", "Evolution API", "Express", "Gemini API", "Docker", "Scraping"],
+    status: "Deployed",
+    techStack: ["n8n", "Evolution API", "PostgreSQL", "Gemini API", "Docker Compose", "Express", "Scraping"],
     links: {
       github: "https://github.com/oktavsm/n8n-personal-assistant",
     },
@@ -240,6 +410,26 @@ export const projects: Project[] = [
     },
     images: [media.scraper],
     learnings: ["Browser automation", "Data verification", "Small utility design"],
+  },
+  {
+    slug: "youtube-auto-skip-ads",
+    title: "YouTube Auto-Skip Ads",
+    category: "Utility",
+    priority: "Archive",
+    summary:
+      "A Manifest V3 browser extension that automatically skips YouTube ads using trusted event handling without triggering anti-adblock walls.",
+    problem:
+      "Traditional adblockers frequently break playback or trigger anti-adblock prompts during study videos.",
+    solution:
+      "A lightweight Manifest V3 extension that detects skippable ad states and triggers skip controls cleanly.",
+    role: ["Creator"],
+    status: "Deployed",
+    techStack: ["JavaScript", "Chrome Extensions MV3", "DOM API"],
+    links: {
+      github: "https://github.com/oktavsm/youtube-auto-skip-ads",
+    },
+    images: [],
+    learnings: ["Manifest V3 extension architecture", "Resilient DOM observation"],
   },
 ];
 

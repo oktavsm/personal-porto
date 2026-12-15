@@ -3,9 +3,12 @@ import { SectionHeader } from "../components/SectionHeader";
 import { Card } from "../components/ui/Card";
 import { experiences, type Experience } from "../data/experiences";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicExperience } from "../lib/publicApi";
+
+const XpExperiences = lazy(() => import("../experience/pages/XpExperiences"));
 
 type VisibleExperience = Experience & {
   isFeatured: boolean;
@@ -13,6 +16,18 @@ type VisibleExperience = Experience & {
 };
 
 export function Experiences() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpExperiences />
+      </Suspense>
+    );
+  }
+  return <LegacyExperiences />;
+}
+
+function LegacyExperiences() {
   const [apiExperiences, setApiExperiences] = useState<PublicExperience[] | null>(null);
   const staticBySlug = useMemo(() => new Map(experiences.map((experience) => [experience.slug, experience])), []);
 

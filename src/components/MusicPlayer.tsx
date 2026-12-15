@@ -47,7 +47,7 @@ const fallbackTracks: Track[] = [
 
 const MusicContext = createContext<MusicContextValue | null>(null);
 
-function useMusic() {
+export function useMusic() {
   const value = useContext(MusicContext);
 
   if (!value) {
@@ -57,7 +57,7 @@ function useMusic() {
   return value;
 }
 
-export function MusicProvider({ children }: { children: ReactNode }) {
+export function MusicProvider({ children, autoPlayOnMount = true }: { children: ReactNode; autoPlayOnMount?: boolean }) {
   const [tracks, setTracks] = useState<Track[]>(fallbackTracks);
   const [track, setTrack] = useState<Track>(fallbackTracks[0]);
   const [playing, setPlaying] = useState(false);
@@ -90,9 +90,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     audioRef.current?.load();
-    void play();
+    if (autoPlayOnMount || playing) {
+      void play();
+    }
     // Browser autoplay policies may block this until the visitor interacts.
-  }, [play, track]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [track]);
 
   useEffect(() => {
     let active = true;

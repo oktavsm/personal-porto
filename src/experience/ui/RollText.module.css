@@ -1,0 +1,22 @@
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.row {
+  display: block;
+}
+
+.rowAlt {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--signal);
+  font-style: italic;
+}
+
+.char {
+  display: inline-block;
+}

@@ -32,6 +32,9 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      - name: Run unit tests
+        run: npm test
+
       - name: Build API
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/teladan_portfolio?schema=public
@@ -402,7 +405,7 @@ jobs:
           }
 
           server {
-            listen 443 ssl;
+            listen 443 ssl http2;
             server_name $SERVER_NAMES;
             client_max_body_size ${MAX_UPLOAD_MB}m;
 

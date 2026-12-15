@@ -34,12 +34,22 @@ const mimeByExtension: Record<string, string> = {
 
 const liveSystems = [
   {
-    slug: "titipin",
-    title: "Titipin",
-    description: "A deployed jastip and preloved platform. Embedded when iframe settings allow it.",
-    url: "https://titipin.me",
-    embedUrl: "https://titipin.me",
+    slug: "agy-tern",
+    title: "Agy Tern",
+    description: "Native Tern terminal frontend for the official Antigravity CLI over Agent Client Protocol.",
+    url: "https://agy-tern.oktaavsm.xyz/",
+    embedUrl: "https://agy-tern.oktaavsm.xyz/",
+    isEmbeddable: true,
     sortOrder: 1,
+  },
+  {
+    slug: "wastenot",
+    title: "WasteNot",
+    description: "Public web landing and APK download portal for the WasteNot 3R AI waste-tracking Android app.",
+    url: "https://waste-not.bccdev.id/",
+    embedUrl: "https://waste-not.bccdev.id/",
+    isEmbeddable: true,
+    sortOrder: 2,
   },
   {
     slug: "oktaavsm-dev-playground",
@@ -47,7 +57,26 @@ const liveSystems = [
     description: "A living playground for APIs, AI daily content, Spotify status, and experiments.",
     url: "https://oktaavsm.bccdev.id",
     embedUrl: "https://oktaavsm.bccdev.id",
-    sortOrder: 2,
+    isEmbeddable: true,
+    sortOrder: 3,
+  },
+  {
+    slug: "icn-lms",
+    title: "ICN LMS Practicum Hub",
+    description: "Centralized practicum management platform for Divisi Pendidikan Lab ICN FILKOM UB.",
+    url: "https://icn-lms.mhqif.my.id/praktikum/",
+    embedUrl: "https://icn-lms.mhqif.my.id/praktikum/",
+    isEmbeddable: false,
+    sortOrder: 4,
+  },
+  {
+    slug: "titipin",
+    title: "Titipin",
+    description: "A deployed jastip and preloved platform. Embedded when iframe settings allow it.",
+    url: "https://titipin.me",
+    embedUrl: "https://titipin.me",
+    isEmbeddable: true,
+    sortOrder: 5,
   },
 ];
 

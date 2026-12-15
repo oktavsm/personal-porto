@@ -1,9 +1,13 @@
 import { ExternalLink } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { SectionHeader } from "../components/SectionHeader";
 import { Button } from "../components/ui/Button";
 import { Card } from "../components/ui/Card";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicLiveSystem } from "../lib/publicApi";
+
+const XpSystems = lazy(() => import("../experience/pages/XpSystems"));
 
 const liveProjects = [
   {
@@ -27,6 +31,18 @@ type LiveProjectView = {
 };
 
 export function Live() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpSystems />
+      </Suspense>
+    );
+  }
+  return <LegacyLive />;
+}
+
+function LegacyLive() {
   const [apiProjects, setApiProjects] = useState<PublicLiveSystem[] | null>(null);
   const projects: LiveProjectView[] =
     apiProjects && apiProjects.length > 0
@@ -75,7 +91,12 @@ export function Live() {
               </div>
               {!project.isEmbeddable ? (
                 <div className="live-frame live-frame-placeholder">
-                  <p>Preview disabled for this system.</p>
+                  <div>
+                    <p>Inline preview is restricted by this site&apos;s security headers (CSP / X-Frame-Options).</p>
+                    <Button href={project.url} variant="secondary">
+                      Launch {project.title} <ExternalLink size={15} />
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <div className="live-frame">

@@ -1,0 +1,124 @@
+:root {
+  /* Color primitives: Full Dark System DNA */
+  --c-ink-950: #050608;
+  --c-ink-900: #0d0f14;
+  --c-ink-850: #12141a;
+  --c-ink-700: #2a2b30;
+  --c-ink-600: #3a3d43;
+
+  --c-paper-100: #f2f0ea;
+  --c-paper-200: #d8d3c8;
+  --c-fog-400: #a7a39b;
+  --c-fog-700: #6f6c66;
+
+  --c-amber-400: #e3a647;
+  --c-amber-800: #8a5a12;
+
+  /* Typography families */
+  --f-display: "Bricolage Grotesque Variable", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --f-voice: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  /* Type scale */
+  --t-display: clamp(2.15rem, 6vw, 5.15rem);
+  --t-title: clamp(1.7rem, 3.8vw, 3.25rem);
+  --t-voice-lg: clamp(1.4rem, 3vw, 2.75rem);
+  --t-h3: clamp(1.15rem, 1.9vw, 1.65rem);
+  --t-lede: clamp(1.02rem, 1.25vw, 1.2rem);
+  --t-body: 1rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.78rem;
+  --t-micro: 0.75rem;
+
+  /* Spacing & layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --header-h: 60px;
+  --rail-w: 0px;
+
+  /* Radii & elevation (mixed intentionally by scale, never pill-everywhere) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-media: 8px;
+  --radius-card: 8px;
+  --radius-pill: 999px;
+  --shadow-lift: 0 24px 60px -28px rgb(0 0 0 / 0.72);
+
+  /* Motion */
+  --dur-fast: 180ms;
+  --dur-med: 320ms;
+  --dur-slow: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+
+  /* Reading surface defaults (overridable by Theme Studio on article pages only) */
+  --read-bg: var(--c-ink-950);
+  --read-surface: var(--c-ink-900);
+  --read-surface-soft: var(--c-ink-850);
+  --read-card: var(--c-ink-850);
+  --read-card-hover: #181a22;
+  --read-border: rgb(242 240 234 / 0.14);
+  --read-text: var(--c-paper-100);
+  --read-text-muted: var(--c-fog-400);
+  --read-text-faint: var(--c-fog-700);
+  --read-accent: var(--c-amber-400);
+  --read-accent-soft: var(--c-paper-200);
+  --read-accent-dim: rgb(227 166 71 / 0.18);
+  --read-font-scale: 1;
+  --read-align: left;
+  --read-width: 68ch;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gutter: max(40px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(40px, env(safe-area-inset-right, 0px));
+    --header-h: 76px;
+    --rail-w: 120px;
+  }
+}
+
+html.xp,
+html.xp [data-surface="ink"] {
+  --surface: var(--c-ink-950);
+  --surface-raised: var(--c-ink-900);
+  --surface-card: var(--c-ink-850);
+  --text: var(--c-paper-100);
+  --text-muted: var(--c-fog-400);
+  --line: rgb(242 240 234 / 0.14);
+  --line-strong: rgb(242 240 234 / 0.28);
+  --signal: var(--c-amber-400);
+  --signal-off: var(--c-ink-600);
+  --focus: var(--c-amber-400);
+  --action-bg: var(--c-paper-100);
+  --action-text: var(--c-ink-950);
+  --action-hover-fill: var(--c-amber-400);
+  color-scheme: dark;
+}
+
+html.xp [data-surface="graphite"],
+html.xp [data-surface="paper"] {
+  --surface: var(--c-ink-900);
+  --surface-raised: var(--c-ink-850);
+  --surface-card: #181a22;
+  --text: var(--c-paper-100);
+  --text-muted: var(--c-fog-400);
+  --line: rgb(216 211 200 / 0.16);
+  --line-strong: rgb(216 211 200 / 0.32);
+  --signal: var(--c-amber-400);
+  --signal-off: var(--c-ink-600);
+  --focus: var(--c-amber-400);
+  --action-bg: var(--c-paper-100);
+  --action-text: var(--c-ink-950);
+  --action-hover-fill: var(--c-amber-400);
+  color-scheme: dark;
+}

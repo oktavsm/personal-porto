@@ -1,12 +1,27 @@
 import { ProjectCard } from "../components/ProjectCard";
 import { SectionHeader } from "../components/SectionHeader";
 import { projects, type Project } from "../data/projects";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicProject } from "../lib/publicApi";
 
+const XpProjects = lazy(() => import("../experience/pages/XpProjects"));
 const categories = ["All", "Android", "Web", "Automation", "AI", "Utility"] as const;
 
 export function Projects() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpProjects />
+      </Suspense>
+    );
+  }
+  return <LegacyProjects />;
+}
+
+function LegacyProjects() {
   const [apiProjects, setApiProjects] = useState<PublicProject[] | null>(null);
   const staticBySlug = useMemo(() => new Map(projects.map((project) => [project.slug, project])), []);
 

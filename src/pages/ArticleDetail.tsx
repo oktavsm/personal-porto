@@ -1,9 +1,12 @@
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Link as LinkIcon, Tag } from "lucide-react";
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { publicApi, type PublicArticle } from "../lib/publicApi";
 import { ArticleCard } from "../components/ArticleCard";
 import { ArticleContent, getArticleTableOfContents } from "../components/articles/ArticleContent";
+import { experienceEnabled } from "../experience/flags";
+
+const XpArticleDetail = lazy(() => import("../experience/pages/XpArticleDetail"));
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -18,6 +21,18 @@ function formatDate(iso: string) {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export function ArticleDetail() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpArticleDetail />
+      </Suspense>
+    );
+  }
+  return <LegacyArticleDetail />;
+}
+
+function LegacyArticleDetail() {
   const { slug } = useParams<{ slug: string }>();
   const [article, setArticle] = useState<PublicArticle | null>(null);
   const [related, setRelated] = useState<PublicArticle[]>([]);

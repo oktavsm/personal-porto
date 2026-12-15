@@ -1,133 +1,105 @@
-import { SectionHeader } from "../components/SectionHeader";
+import { lazy, Suspense } from "react";
+import { useLocation } from "react-router-dom";
 import { FormattedText } from "../components/FormattedText";
+import { SectionHeader } from "../components/SectionHeader";
 import { Card } from "../components/ui/Card";
-import { media } from "../data/media";
-import { useEffect, useMemo, useState } from "react";
-import { publicApi, type PublicSitePage } from "../lib/publicApi";
-import { bodyParagraphs, cardBlocks, resolveSections, sectionAnchor, sectionCopy, sectionSettings, settingImage, settingTextAlign } from "../lib/siteContent";
+import { experienceEnabled } from "../experience/flags";
+import { useLeadSelfContent } from "../lib/leadSelfContent";
 
-const leadSelfImageByKey: Record<string, string> = {
-  profile: media.profile,
-  coreServer: media.coreServer,
-  pldVolunteer: media.pldVolunteer,
-};
-
-const evidenceCards = [
-  {
-    title: "Volunteer Typist — PLD UB",
-    text: "Social Intelligence and empathy appeared when I helped make lecture information accessible for students with disabilities.",
-  },
-  {
-    title: "Camp Daniel",
-    text: "Structure and perseverance appeared when I led a committee by managing timelines, communication, and coordination across divisions.",
-  },
-  {
-    title: "Titipin",
-    text: "Usefulness and system thinking appeared when I tried to centralize scattered jastip and preloved activities into a clearer platform.",
-  },
-  {
-    title: "n8n Automation",
-    text: "Automation and problem-solving appeared when I built workflows to reduce repetitive checking of academic and personal information.",
-  },
-];
-
-const interestStrengthCards = [
-  {
-    title: "Analytical core",
-    text: "Logical-mathematical strength, problem solving, analytical thinking, competitive programming, and debugging show the way I break problems down.",
-  },
-  {
-    title: "Practical builder",
-    text: "Kinesthetic and realistic tendencies show up when I learn by building, testing, implementing, and turning ideas into working tools.",
-  },
-  {
-    title: "People-aware communicator",
-    text: "Interpersonal skill appears in teaching, mentoring, volunteering, and explaining technical concepts so they become easier to understand.",
-  },
-];
+const LeadSelfStage = lazy(() => import("../experience/stages/LeadSelfStage"));
 
 export function LeadSelf() {
-  const [leadSelfPage, setLeadSelfPage] = useState<PublicSitePage | null>(null);
-  const leadSelfSections = useMemo(() => resolveSections("lead-self", leadSelfPage), [leadSelfPage]);
-  const leadSelfEvidenceCards = useMemo(() => cardBlocks(leadSelfSections, "evidence", evidenceCards), [leadSelfSections]);
-  const leadSelfInterestCards = useMemo(() => cardBlocks(leadSelfSections, "interest-strength-pattern", interestStrengthCards), [leadSelfSections]);
-  const introImage = settingImage(sectionSettings(leadSelfSections, "intro"), leadSelfImageByKey, media.profile);
-  const selfSymbolImage = settingImage(sectionSettings(leadSelfSections, "self-symbol"), leadSelfImageByKey, media.coreServer);
-  const empathyImage = settingImage(sectionSettings(leadSelfSections, "empathy"), leadSelfImageByKey, media.pldVolunteer);
-  const sectionTitleStyle = (key: string) => ({ textAlign: settingTextAlign(sectionSettings(leadSelfSections, key), "titleAlign") });
-  const sectionBodyStyle = (key: string) => ({ textAlign: settingTextAlign(sectionSettings(leadSelfSections, key), "bodyAlign") });
-  const sectionHeaderAlign = (key: string) => ({
-    titleAlign: settingTextAlign(sectionSettings(leadSelfSections, key), "titleAlign"),
-    descriptionAlign: settingTextAlign(sectionSettings(leadSelfSections, key), "bodyAlign"),
-  });
-  const anchor = (key: string) => sectionAnchor(leadSelfSections, key);
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <LeadSelfStage />
+      </Suspense>
+    );
+  }
 
-  useEffect(() => {
-    let active = true;
-    publicApi.page("lead-self").then((response) => {
-      if (active) setLeadSelfPage(response.data);
-    }).catch(() => undefined);
+  return <LegacyLeadSelf />;
+}
 
-    return () => {
-      active = false;
-    };
-  }, []);
+function LegacyLeadSelf() {
+  const { content } = useLeadSelfContent();
+  const {
+    contextParagraphs,
+    intro,
+    identity,
+    colorCode,
+    strengths,
+    interestStrengthPattern,
+    selfSymbol,
+    empathy,
+    mission,
+    evidence,
+    closing,
+  } = content;
 
   return (
     <section className="page-section">
       <div className="container">
         <SectionHeader
-          kicker={sectionCopy(leadSelfSections, "intro").subtitle ?? ""}
-          title={sectionCopy(leadSelfSections, "intro").title ?? ""}
-          description={sectionCopy(leadSelfSections, "intro").body ?? ""}
-          {...sectionHeaderAlign("intro")}
+          kicker={intro.subtitle}
+          title={intro.title}
+          description={intro.body}
+          titleAlign={intro.titleAlign}
+          descriptionAlign={intro.bodyAlign}
         />
 
         <Card className="leadself-context-card">
-          <p>
-            <FormattedText text="Lead Self is a self-discovery and leadership development phase in the TELADAN program by Tanoto Foundation. It helped me understand myself more deeply before trying to lead others." />
-          </p>
-          <p>
-            <FormattedText text="The reflections on this page are the foundation behind the way I present my story, core values, mission, and self-symbol across this portfolio." />
-          </p>
+          {contextParagraphs.map((paragraph) => (
+            <p key={paragraph}>
+              <FormattedText text={paragraph} />
+            </p>
+          ))}
         </Card>
 
         <div className="leadself-grid">
           <Card className="identity-card">
-            <div className="section-kicker">{sectionCopy(leadSelfSections, "identity").subtitle}</div>
-            <h2 style={sectionTitleStyle("identity")}>{sectionCopy(leadSelfSections, "identity").title}</h2>
-            {bodyParagraphs(sectionCopy(leadSelfSections, "identity").body).map((paragraph, index) => (
-              <p key={`${paragraph}-${index}`} style={sectionBodyStyle("identity")}><FormattedText text={paragraph} /></p>
+            <div className="section-kicker">{identity.subtitle}</div>
+            <h2 style={{ textAlign: identity.titleAlign }}>{identity.title}</h2>
+            {identity.bodyParagraphs.map((paragraph, index) => (
+              <p key={`${paragraph}-${index}`} style={{ textAlign: identity.bodyAlign }}>
+                <FormattedText text={paragraph} />
+              </p>
             ))}
           </Card>
           <Card className="image-card">
-            <img src={introImage} alt="Oktavianus Samuel Minarto" />
+            <img src={intro.image} alt="Oktavianus Samuel Minarto" />
           </Card>
         </div>
 
         <div className="grid grid-2">
           <Card>
-            <h3 style={sectionTitleStyle("color-code")}>{sectionCopy(leadSelfSections, "color-code").title}</h3>
-            {bodyParagraphs(sectionCopy(leadSelfSections, "color-code").body).map((paragraph, index) => (
-              <p key={`${paragraph}-${index}`} style={sectionBodyStyle("color-code")}><FormattedText text={paragraph} /></p>
+            <h3 style={{ textAlign: colorCode.titleAlign }}>{colorCode.title}</h3>
+            {colorCode.bodyParagraphs.map((paragraph, index) => (
+              <p key={`${paragraph}-${index}`} style={{ textAlign: colorCode.bodyAlign }}>
+                <FormattedText text={paragraph} />
+              </p>
             ))}
           </Card>
           <Card>
-            <h3 style={sectionTitleStyle("strengths")}>{sectionCopy(leadSelfSections, "strengths").title}</h3>
-            {bodyParagraphs(sectionCopy(leadSelfSections, "strengths").body).map((paragraph, index) => (
-              <p key={`${paragraph}-${index}`} style={sectionBodyStyle("strengths")}><FormattedText text={paragraph} /></p>
+            <h3 style={{ textAlign: strengths.titleAlign }}>{strengths.title}</h3>
+            {strengths.bodyParagraphs.map((paragraph, index) => (
+              <p key={`${paragraph}-${index}`} style={{ textAlign: strengths.bodyAlign }}>
+                <FormattedText text={paragraph} />
+              </p>
             ))}
           </Card>
         </div>
 
-        <Card className="leadself-pattern-card" id={anchor("interest-strength-pattern")}>
-          <div className="section-kicker">{sectionCopy(leadSelfSections, "interest-strength-pattern").subtitle}</div>
-          <h2 style={sectionTitleStyle("interest-strength-pattern")}>{sectionCopy(leadSelfSections, "interest-strength-pattern").title}</h2>
-          {bodyParagraphs(sectionCopy(leadSelfSections, "interest-strength-pattern").body).map((paragraph, index) => (
-            <p key={`${paragraph}-${index}`} style={sectionBodyStyle("interest-strength-pattern")}><FormattedText text={paragraph} /></p>
+        <Card className="leadself-pattern-card" id={interestStrengthPattern.anchor}>
+          <div className="section-kicker">{interestStrengthPattern.subtitle}</div>
+          <h2 style={{ textAlign: interestStrengthPattern.titleAlign }}>{interestStrengthPattern.title}</h2>
+          {interestStrengthPattern.bodyParagraphs.map((paragraph, index) => (
+            <p key={`${paragraph}-${index}`} style={{ textAlign: interestStrengthPattern.bodyAlign }}>
+              <FormattedText text={paragraph} />
+            </p>
           ))}
           <div className="leadself-pattern-grid" aria-label="Interest and strength pattern cards">
-            {leadSelfInterestCards.map((card) => (
+            {interestStrengthPattern.cards.map((card) => (
               <div className="leadself-pattern-item" key={card.title}>
                 <strong>{card.title}</strong>
                 <span><FormattedText text={card.text} /></span>
@@ -138,42 +110,49 @@ export function LeadSelf() {
 
         <div className="containerless-split" id="self-symbol">
           <div>
-            <div className="section-kicker">{sectionCopy(leadSelfSections, "self-symbol").subtitle}</div>
-            <h2 style={sectionTitleStyle("self-symbol")}>{sectionCopy(leadSelfSections, "self-symbol").title}</h2>
-            {bodyParagraphs(sectionCopy(leadSelfSections, "self-symbol").body).map((paragraph, index) => (
-              <p key={`${paragraph}-${index}`} style={sectionBodyStyle("self-symbol")}><FormattedText text={paragraph} /></p>
+            <div className="section-kicker">{selfSymbol.subtitle}</div>
+            <h2 style={{ textAlign: selfSymbol.titleAlign }}>{selfSymbol.title}</h2>
+            {selfSymbol.bodyParagraphs.map((paragraph, index) => (
+              <p key={`${paragraph}-${index}`} style={{ textAlign: selfSymbol.bodyAlign }}>
+                <FormattedText text={paragraph} />
+              </p>
             ))}
           </div>
           <div className="self-symbol-visual" aria-label="Core Server self-symbol illustration">
-            <img src={selfSymbolImage} alt="Core Server self-symbol" />
+            <img src={selfSymbol.image} alt="Core Server self-symbol" />
           </div>
         </div>
 
         <Card className="reflection-card">
-          <div className="section-kicker">{sectionCopy(leadSelfSections, "empathy").subtitle}</div>
-          <h2 style={sectionTitleStyle("empathy")}>{sectionCopy(leadSelfSections, "empathy").title}</h2>
-          {bodyParagraphs(sectionCopy(leadSelfSections, "empathy").body).map((paragraph, index) => (
-            <p key={`${paragraph}-${index}`} style={sectionBodyStyle("empathy")}><FormattedText text={paragraph} /></p>
+          <div className="section-kicker">{empathy.subtitle}</div>
+          <h2 style={{ textAlign: empathy.titleAlign }}>{empathy.title}</h2>
+          {empathy.bodyParagraphs.map((paragraph, index) => (
+            <p key={`${paragraph}-${index}`} style={{ textAlign: empathy.bodyAlign }}>
+              <FormattedText text={paragraph} />
+            </p>
           ))}
-          <img src={empathyImage} alt="PLD UB volunteer documentation" />
+          <img src={empathy.image} alt="PLD UB volunteer documentation" />
         </Card>
 
         <Card className="mission-card">
-          <div className="section-kicker">{sectionCopy(leadSelfSections, "mission").subtitle}</div>
-          <h2 style={sectionTitleStyle("mission")}>{sectionCopy(leadSelfSections, "mission").title}</h2>
-          {bodyParagraphs(sectionCopy(leadSelfSections, "mission").body).map((paragraph, index) => (
-            <p key={`${paragraph}-${index}`} style={sectionBodyStyle("mission")}><FormattedText text={paragraph} /></p>
+          <div className="section-kicker">{mission.subtitle}</div>
+          <h2 style={{ textAlign: mission.titleAlign }}>{mission.title}</h2>
+          {mission.bodyParagraphs.map((paragraph, index) => (
+            <p key={`${paragraph}-${index}`} style={{ textAlign: mission.bodyAlign }}>
+              <FormattedText text={paragraph} />
+            </p>
           ))}
         </Card>
 
         <SectionHeader
-          kicker={sectionCopy(leadSelfSections, "evidence").subtitle ?? ""}
-          title={sectionCopy(leadSelfSections, "evidence").title ?? ""}
-          description={sectionCopy(leadSelfSections, "evidence").body ?? ""}
-          {...sectionHeaderAlign("evidence")}
+          kicker={evidence.subtitle}
+          title={evidence.title}
+          description={evidence.body}
+          titleAlign={evidence.titleAlign}
+          descriptionAlign={evidence.bodyAlign}
         />
         <div className="grid grid-4">
-          {leadSelfEvidenceCards.map((card) => (
+          {evidence.cards.map((card) => (
             <Card key={card.title}>
               <h3>{card.title}</h3>
               <p><FormattedText text={card.text} /></p>
@@ -182,9 +161,11 @@ export function LeadSelf() {
         </div>
 
         <Card className="closing-reflection-card">
-          <h2 style={sectionTitleStyle("closing")}>{sectionCopy(leadSelfSections, "closing").title}</h2>
-          {bodyParagraphs(sectionCopy(leadSelfSections, "closing").body).map((paragraph, index) => (
-            <p key={`${paragraph}-${index}`} style={sectionBodyStyle("closing")}><FormattedText text={paragraph} /></p>
+          <h2 style={{ textAlign: closing.titleAlign }}>{closing.title}</h2>
+          {closing.bodyParagraphs.map((paragraph, index) => (
+            <p key={`${paragraph}-${index}`} style={{ textAlign: closing.bodyAlign }}>
+              <FormattedText text={paragraph} />
+            </p>
           ))}
         </Card>
       </div>

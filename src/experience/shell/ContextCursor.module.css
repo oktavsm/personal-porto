@@ -1,0 +1,58 @@
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--c-paper-100);
+  mix-blend-mode: difference;
+  transition: opacity 0.18s ease;
+}
+
+.ring {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(242 240 234 / 0.55);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-ink-950);
+  transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out), margin 0.4s var(--ease-out), background 0.25s ease, border-color 0.25s ease;
+}
+
+.ring span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hasLabel .ring {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: var(--c-paper-100);
+  border-color: var(--c-paper-100);
+}
+
+.hasLabel .ring span {
+  opacity: 1;
+}
+
+.hasLabel .dot {
+  opacity: 0;
+}

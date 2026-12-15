@@ -1,0 +1,87 @@
+html.xp {
+  background: var(--c-ink-950);
+  color: var(--text);
+  font-family: var(--f-body);
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.xp body {
+  margin: 0;
+  background: var(--c-ink-950);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  cursor: auto;
+}
+
+html.xp body::before,
+html.xp body::after {
+  content: none;
+  display: none;
+}
+
+html.xp section {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html.xp a,
+html.xp button {
+  cursor: auto;
+}
+
+html.xp h1,
+html.xp h2,
+html.xp h3,
+html.xp h4 {
+  max-width: none;
+}
+
+html.xp.xp-cursor-none,
+html.xp.xp-cursor-none a,
+html.xp.xp-cursor-none button {
+  cursor: none;
+}
+
+html.xp.xp-cursor-none input,
+html.xp.xp-cursor-none textarea,
+html.xp.xp-cursor-none select,
+html.xp.xp-cursor-none [contenteditable] {
+  cursor: text;
+}
+
+html.xp.xp-chapters body {
+  overflow: hidden;
+  height: 100%;
+}
+
+html.xp ::selection {
+  background: var(--signal);
+  color: var(--c-ink-950);
+}
+
+html.xp :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+html.xp [tabindex="-1"]:focus {
+  outline: none;
+}
+
+html.xp .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

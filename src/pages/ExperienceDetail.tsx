@@ -1,11 +1,14 @@
 import { ArrowLeft } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { Button } from "../components/ui/Button";
 import { FormattedText } from "../components/FormattedText";
 import { Card } from "../components/ui/Card";
 import { experiences, type Experience } from "../data/experiences";
+import { experienceEnabled } from "../experience/flags";
 import { publicApi, type PublicExperience } from "../lib/publicApi";
+
+const XpExperienceDetail = lazy(() => import("../experience/pages/XpExperienceDetail"));
 
 type DetailExperience = Experience & {
   images: string[];
@@ -40,6 +43,18 @@ function mapStaticExperience(experience?: Experience): DetailExperience | undefi
 }
 
 export function ExperienceDetail() {
+  const location = useLocation();
+  if (experienceEnabled(location.search)) {
+    return (
+      <Suspense fallback={null}>
+        <XpExperienceDetail />
+      </Suspense>
+    );
+  }
+  return <LegacyExperienceDetail />;
+}
+
+function LegacyExperienceDetail() {
   const { slug } = useParams();
   const staticExperience = experiences.find((item) => item.slug === slug);
   const [apiExperience, setApiExperience] = useState<PublicExperience | null>(null);

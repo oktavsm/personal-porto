@@ -16,6 +16,48 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    slug: "uniflow-fullstack-intern",
+    title: "Full-stack Developer Intern",
+    organization: "Uniflow",
+    period: "Apr 2026 - Sep 2026",
+    category: "Technical",
+    summary:
+      "Initiated development of a web-based CRM for business owners, revamping dashboard interfaces, backend metrics controllers, cloud media storage, and standardized UI components.",
+    responsibilities: [
+      "Initiated web-based CRM development and revamped dashboard frontend and backend controllers for business metrics.",
+      "Migrated media storage to Cloudflare R2 and implemented voice-note recording workflows.",
+      "Standardized CRM settings interfaces with shadcn/ui and Radix UI across forms, dialogs, switches, and dropdowns.",
+    ],
+    impact: [
+      "Improved dashboard maintainability and component consistency across the CRM settings surface.",
+      "Delivered reliable cloud object storage migration and voice-note workflows in production.",
+    ],
+    reflection:
+      "Working on a real CRM taught me that clean architecture and predictable UI standards matter just as much as shipping new features.",
+    values: ["Structure", "Usefulness", "Stability"],
+  },
+  {
+    slug: "gep-beacon-singapore",
+    title: "Global Experience Program (GEP) — BEACON Singapore & APIE Camp #12",
+    organization: "Tanoto Foundation / SOI Asia & Universitas Brawijaya",
+    period: "2026 - Jan 2027",
+    category: "Scholarship",
+    summary:
+      "Selected among the top five TELADAN portfolios for the GEP BEACON international learning exchange in Singapore (2026) and selected participant for APIE Camp #12 in Bali (Jan 2027).",
+    responsibilities: [
+      "Represented Universitas Brawijaya TELADAN scholars in the BEACON international leadership and learning exchange in Singapore.",
+      "Prepared technical and leadership reflections connecting academic research, community impact, and cross-cultural collaboration.",
+      "Selected to participate in APIE Camp #12 (SOI Asia & UB) focusing on Internet operations and network engineering.",
+    ],
+    impact: [
+      "Recognized among the top five TELADAN portfolios nationwide for international exchange sponsorship.",
+      "Broadened perspective on global engineering standards, leadership, and network infrastructure communities.",
+    ],
+    reflection:
+      "Stepping into international spaces pushed me to articulate my work clearly and connect local engineering problems to global standards.",
+    values: ["Perseverance", "Social Intelligence", "Usefulness"],
+  },
+  {
     slug: "pld-ub-volunteer",
     title: "Volunteer Typist",
     organization: "Pusat Layanan Disabilitas Universitas Brawijaya",
@@ -44,11 +86,11 @@ export const experiences: Experience[] = [
     period: "Jun 2025 - Nov 2025",
     category: "Leadership",
     summary:
-      "Led the full planning and execution of a 3-day welcoming camp for new Christian students at FILKOM.",
+      "Led the full planning and execution of a 3-day welcoming camp for 50+ new Christian students at FILKOM, coordinating 30+ committee staff across six divisions, plus served as Vice Chairperson for Easter Celebration 2025.",
     responsibilities: [
-      "Coordinated cross-divisional committee work.",
-      "Managed planning, operations, timeline, and evaluation.",
-      "Kept communication clear through workload and coordination challenges.",
+      "Coordinated 30+ staff across six divisions for a 3-day welcoming camp serving 50+ participants.",
+      "Built a shared Google Sheets workspace for timelines, task progress, budgeting, schedules, and post-event evaluation.",
+      "Served as Vice Chairperson for PMK FILKOM UB Easter Celebration 2025, keeping execution aligned across divisions.",
     ],
     impact: ["Strengthened structured leadership and perseverance.", "Created a clearer flow for the committee and participants."],
     reflection:
@@ -58,18 +100,22 @@ export const experiences: Experience[] = [
   },
   {
     slug: "icn-laboratory",
-    title: "Education Division Member",
+    title: "Education Division Staff",
     organization: "Information Centric Networking Laboratory — FILKOM UB",
     period: "Feb 2026 - Present",
     category: "Technical",
     summary:
-      "Supports practical courses, assistant scheduling, session planning, and module refactoring in a networking-focused laboratory.",
+      "Configures and troubleshoots Cisco and MikroTik network infrastructure while coordinating teaching assistants, practical sessions, intern mentoring, and module development.",
     responsibilities: [
-      "Support Operating Systems and Introduction to Computer Networks practical courses.",
-      "Contribute to assistant scheduling and practical session planning.",
-      "Help refactor modules to improve learning quality.",
+      "Configure and troubleshoot Cisco and MikroTik devices covering OSPF, VLANs, DHCP, NAT, and wireless networking.",
+      "Mentor and assess laboratory interns while coordinating practical sessions and teaching assistant schedules.",
+      "Develop and refactor practical modules for Operating Systems and Introduction to Computer Networks courses.",
     ],
-    impact: ["Connects technical depth with teaching and system improvement.", "Strengthens network systems interest."],
+    impact: [
+      "Selected among ~15 accepted members out of 35 intensive lab interns based on GNS3 topology and enterprise Ruckus router evaluation.",
+      "Completed all three Cisco Networking Academy CCNA curriculum courses (ITN, SRWE, ENSA).",
+      "Connected hands-on network infrastructure operations with lab teaching quality and automation tooling.",
+    ],
     reflection:
       "The lab helped me see learning as a system: materials, assistants, students, tools, and timing all need to connect.",
     values: ["Structure", "Usefulness", "Stability"],
@@ -82,11 +128,11 @@ export const experiences: Experience[] = [
     period: "Sep 2025 - Present",
     category: "Teaching",
     summary:
-      "Assisted practical courses in Programming Fundamentals, Operating Systems, and Introduction to Computer Networks.",
+      "Supported five practical course assignments across Programming Fundamentals, Operating Systems, Computer Networks, and Algorithms & Data Structures.",
     responsibilities: [
-      "Guided students through Java fundamentals and OOP.",
-      "Supported lab sessions using VPL, Moodle-based LMS, and Safe Exam Browser.",
-      "Helped students debug, understand errors, and practice better programming habits.",
+      "Guided students through Java fundamentals, OOP, data structures, operating systems, and computer networking labs.",
+      "Designed programming exercises and supported assessments using Moodle Virtual Programming Lab (VPL) and Safe Exam Browser.",
+      "Helped students debug, understand root causes, and practice structured engineering habits.",
     ],
     impact: ["Improved communication and teaching clarity.", "Turned technical knowledge into accessible explanations."],
     reflection:
@@ -101,11 +147,11 @@ export const experiences: Experience[] = [
     period: "2025 - Present",
     category: "Scholarship",
     summary:
-      "A leadership and self-development journey through TELADAN and organizational contribution in TSA UB.",
+      "TELADAN Leadership Scholar and active TSA UB staff across Creative Media and People Development, selected among the top five portfolios for GEP BEACON Singapore 2026.",
     responsibilities: [
-      "Participated in the TELADAN Lead Self learning and reflection process.",
-      "Contributed to People Development and Creative Media roles.",
-      "Supported AKSIS #1 logistics for a collaborative social innovation event.",
+      "Serve as Creative Media Division Staff (Present), producing Instagram visuals aligned with the TSA UB design system.",
+      "Served in People Development Division and as Logistics Division Coordinator for TSA UB Upgrading and AKSIS #1.",
+      "Completed TELADAN Lead Self and Lead Others leadership learning tracks.",
     ],
     impact: ["Clarified identity, values, and mission.", "Connected personal growth with social contribution."],
     reflection:
@@ -134,15 +180,15 @@ export const experiences: Experience[] = [
   },
   {
     slug: "bcc-competitive-programming",
-    title: "Competitive Programming Staff",
+    title: "Competitive Programming & Creative Media Staff",
     organization: "Basic Computing Community FILKOM UB",
     period: "Feb 2025 - Jan 2026",
     category: "Community",
     summary:
-      "Developed algorithmic thinking and contributed to a programming community through competitive programming work.",
+      "Contributed to algorithmic problem solving in Competitive Programming and managed Media Partner Affairs in the Creative Media Division.",
     responsibilities: [
-      "Learned and practiced graph algorithms, greedy, and binary search.",
-      "Contributed as intern and later staff in the Competitive Programming Department.",
+      "Practiced and shared graph algorithms, greedy strategies, and binary search in the Competitive Programming Department.",
+      "Managed Media Partner Affairs within the Creative Media Division for community events and collaborations.",
     ],
     impact: ["Strengthened algorithmic foundations.", "Built consistency in technical learning."],
     reflection:
@@ -153,19 +199,38 @@ export const experiences: Experience[] = [
     slug: "sman-sampit-tutor",
     title: "Informatics Olympiad Tutor",
     organization: "SMA Negeri 1 Sampit",
-    period: "Jan 2025",
+    period: "Jan 2025 - Feb 2025",
     category: "Teaching",
     summary:
-      "Guided high school students preparing for district-level OSN Informatics through C++ fundamentals.",
+      "Delivered eight C++ and algorithmic problem-solving sessions to seven high school students preparing for district-level OSN Informatics.",
     responsibilities: [
-      "Taught input/output, conditionals, loops, arrays, functions, and recursion.",
-      "Provided simulations and reflection sessions.",
+      "Delivered eight structured C++ sessions covering I/O, conditionals, loops, arrays, functions, and recursion.",
+      "Conducted mock simulations and assisted in selecting school olympiad representatives.",
     ],
     impact: ["Practiced teaching from fundamentals.", "Connected old competition experience with service to others."],
     reflection:
       "Mentoring reminded me that learning becomes more meaningful when it can be passed forward.",
     values: ["Usefulness", "Empathy"],
     image: media.highSchoolWinner,
+  },
+  {
+    slug: "lectura-edu-partnership",
+    title: "Project Support of Business Partnership",
+    organization: "Lectura Edu",
+    period: "Feb 2026 - Apr 2026",
+    category: "Community",
+    summary:
+      "Supported business partnership outreach, coordination, and project execution for an education initiative in Malang.",
+    responsibilities: [
+      "Supported partnership communications, partner coordination, and operational follow-ups.",
+      "Collaborated across teams in a hybrid setup to keep partnership deliverables organized.",
+    ],
+    impact: [
+      "Expanded practical experience beyond engineering into stakeholder communication and partnership operations.",
+    ],
+    reflection:
+      "Supporting business partnerships showed me how clear communication and follow-through bridge technical ideas with real organizations.",
+    values: ["Social Intelligence", "Structure", "Usefulness"],
   },
 ];
 

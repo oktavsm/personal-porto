@@ -1,0 +1,53 @@
+.wrap {
+  perspective: 1100px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  transform-style: preserve-3d;
+  border-radius: var(--radius-media);
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-media);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: var(--c-paper-100);
+  color: var(--c-ink-950);
+  border-color: var(--c-paper-100);
+}
+
+.back p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--c-ink-950);
+}
+
+.flatCard {
+  position: relative;
+  border-radius: var(--radius-media);
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+  padding: 20px;
+}

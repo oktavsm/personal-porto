@@ -1,0 +1,19 @@
+.card {
+  position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+  padding: var(--space-5);
+  overflow: hidden;
+  transition: border-color var(--dur-med) ease, background var(--dur-med) ease;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-raised);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}

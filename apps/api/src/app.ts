@@ -59,6 +59,8 @@ export async function buildApp() {
     root: resolve(config.uploadDir),
     prefix: "/uploads/",
     decorateReply: false,
+    maxAge: "30d",
+    immutable: true,
   });
   await app.register(authPlugin);
 

@@ -1,10 +1,16 @@
 node_modules/
 dist/
 coverage/
+test-results/
+playwright-report/
+apps/motion/node_modules/
+apps/motion/out/
 apps/api/uploads/
 
 .env
 .env.*
+*.env
+.server-ctl.env
 !.env.example
 
 .DS_Store
@@ -13,7 +19,12 @@ apps/api/uploads/
 .agents/
 .codex/
 .antigravitycli/
+.playwright-mcp/
 
 /docs/legacy/
 /docs/agents-codex/
 /docs/*.pdf
+
+# Local backups (contains production dumps, media, and credentials)
+backups/
+*.dump

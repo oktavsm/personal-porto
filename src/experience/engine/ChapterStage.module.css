@@ -1,0 +1,119 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+:global(html.xp-doc-mode) .stage {
+  position: relative;
+}
+
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: 0;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.chapter.isActive,
+.chapter.isMoving {
+  display: block;
+}
+
+.chapter[data-surface="ink"] {
+  background: transparent;
+}
+
+.chapter[data-surface="ink"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  opacity: var(--sheet, 0);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.chapter[data-surface="graphite"],
+.chapter[data-surface="paper"] {
+  background: var(--surface);
+}
+
+:global(html.xp-doc-mode) .chapter {
+  position: relative;
+  inset: auto;
+  display: block;
+  min-height: auto;
+  clip-path: none !important;
+  overflow: visible;
+  border-top: 1px solid var(--line);
+}
+
+:global(html.xp-doc-mode) .chapter:first-of-type {
+  border-top: 0;
+}
+
+@media (min-width: 900px) {
+  :global(html.xp-doc-mode) .chapter {
+    min-height: 76svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+:global(html.xp-doc-mode) .chapter[data-surface="ink"] {
+  background: rgb(5 6 8 / 0.86);
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-top: calc(var(--header-h) + var(--space-4));
+  padding-bottom: calc(var(--space-8) + var(--space-4));
+  padding-left: var(--gutter);
+  padding-right: calc(var(--gutter-r) + var(--rail-w));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  z-index: 1;
+}
+
+.scroller > * {
+  margin-block: auto;
+  width: 100%;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+:global(html.xp-doc-mode) .scroller {
+  position: relative;
+  min-height: auto;
+  overflow: visible;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
+}
+
+:global(html.xp-doc-mode) .chapter:first-of-type .scroller {
+  padding-top: calc(var(--header-h) + var(--space-6));
+}
+
+:global(html.xp-doc-mode) .chapter:last-of-type .scroller {
+  padding-bottom: 96px;
+}
+
+@media (min-width: 900px) {
+  :global(html.xp-doc-mode) .scroller {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
