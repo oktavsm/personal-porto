@@ -5,6 +5,52 @@ import { CustomCursor } from "./CustomCursor";
 import { GlobalMusicPlayer, MusicProvider } from "./MusicPlayer";
 import { AskPortfolioChat } from "./interactive/AskPortfolioChat";
 
+const SITE_URL = "https://oktaavsm.xyz";
+
+const ROUTE_SEO: Array<{ match: (path: string) => boolean; title: string; description: string }> = [
+  {
+    match: (path) => path === "/",
+    title: "Oktavianus Samuel Minarto — Core System Portfolio",
+    description:
+      "Portfolio of Oktavianus Samuel Minarto (oktavsm) — Informatics Engineering student at Universitas Brawijaya, TELADAN Scholar, and software engineer building web, Android, cloud/DevOps, and AI systems.",
+  },
+  {
+    match: (path) => path.startsWith("/projects"),
+    title: "Projects — Oktavianus Samuel Minarto",
+    description: "Selected web, Android, MLOps, automation, and systems engineering projects built by Oktavianus Samuel Minarto.",
+  },
+  {
+    match: (path) => path.startsWith("/experiences"),
+    title: "Experiences — Oktavianus Samuel Minarto",
+    description: "Laboratory, teaching assistant, leadership, and software engineering experiences of Oktavianus Samuel Minarto.",
+  },
+  {
+    match: (path) => path.startsWith("/lead-self"),
+    title: "Lead Self — Oktavianus Samuel Minarto",
+    description: "Reflections on growth, leadership, and learning principles by Oktavianus Samuel Minarto.",
+  },
+  {
+    match: (path) => path.startsWith("/articles"),
+    title: "Articles — Oktavianus Samuel Minarto",
+    description: "Engineering notes, reflections, and essays written by Oktavianus Samuel Minarto.",
+  },
+  {
+    match: (path) => path.startsWith("/resume"),
+    title: "Resume — Oktavianus Samuel Minarto",
+    description: "Curriculum vitae, technical stack, education, and achievements of Oktavianus Samuel Minarto.",
+  },
+  {
+    match: (path) => path.startsWith("/systems"),
+    title: "Systems — Oktavianus Samuel Minarto",
+    description: "Live infrastructure, services, and self-hosted systems maintained by Oktavianus Samuel Minarto.",
+  },
+  {
+    match: (path) => path.startsWith("/contact"),
+    title: "Contact — Oktavianus Samuel Minarto",
+    description: "Get in touch with Oktavianus Samuel Minarto for engineering collaboration and opportunities.",
+  },
+];
+
 const links = [
   { to: "/", label: "Home" },
   { to: "/projects", label: "Projects" },
@@ -31,6 +77,22 @@ export function Layout() {
       document.body.classList.add("is-embedded");
     }
   }, []);
+
+  useEffect(() => {
+    const matched = ROUTE_SEO.find((entry) => entry.match(location.pathname)) ?? ROUTE_SEO[0];
+    document.title = matched.title;
+
+    const descMeta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (descMeta) {
+      descMeta.content = matched.description;
+    }
+
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      const cleanPath = location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
+      canonical.href = `${SITE_URL}${cleanPath}`;
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     if (location.hash) {

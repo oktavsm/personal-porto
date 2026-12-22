@@ -402,7 +402,7 @@ jobs:
           server {
             listen 80;
             server_name $SERVER_NAMES;
-            return 301 https://\$host\$request_uri;
+            return 301 https://oktaavsm.xyz\$request_uri;
           }
 
           server {
@@ -414,6 +414,10 @@ jobs:
             ssl_certificate_key $CERT_DIR/privkey.pem;
             $INCLUDE_SSL_OPTIONS
             $SSL_DHPARAM_LINE
+
+            if (\$host ~* ^(www\.)?muelsm\.site\$|^www\.oktaavsm\.xyz\$) {
+              return 301 https://oktaavsm.xyz\$request_uri;
+            }
 
             location /api/ {
               proxy_pass http://127.0.0.1:$API_PORT;
