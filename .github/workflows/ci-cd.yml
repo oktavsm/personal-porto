@@ -409,7 +409,7 @@ jobs:
             fi
 
             PRIMARY_CERT_DIR="$CERT_DIR"
-            if [ -f "$OKTAAVSM_CERT_DIR/fullchain.pem" ]; then
+            if sudo -n test -f "$OKTAAVSM_CERT_DIR/fullchain.pem"; then
               PRIMARY_CERT_DIR="$OKTAAVSM_CERT_DIR"
             fi
 
@@ -472,7 +472,7 @@ jobs:
           }
           NGINX
 
-            if [ -f "$CERT_DIR/fullchain.pem" ] && [ "$PRIMARY_SERVER_NAME" != "oktaavsm.xyz" ]; then
+            if sudo -n test -f "$CERT_DIR/fullchain.pem" && [ "$PRIMARY_SERVER_NAME" != "oktaavsm.xyz" ]; then
               cat >> "$TMP_CONF" <<NGINX
 
           server {
