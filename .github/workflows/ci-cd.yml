@@ -280,6 +280,15 @@ jobs:
           docker system df || true
 
           docker pull "$IMAGE"
+
+          AVAIL_KB="$(df -Pk / | awk 'NR==2 {print $4}')"
+          if [ "${AVAIL_KB:-0}" -lt 2300000 ] && ! docker image inspect "$API_IMAGE" >/dev/null 2>&1; then
+            echo "Low disk space (${AVAIL_KB}KB available); rotating previous API container/image before pull..."
+            docker rm -f "$APP_NAME-api" || true
+            docker images --format '{{.Repository}}:{{.Tag}}' | grep "^$DOCKERHUB_USERNAME/$API_REPOSITORY:" | xargs -r docker image rm -f || true
+            docker system prune -af || true
+          fi
+
           docker pull "$API_IMAGE"
 
           : "${POSTGRES_PASSWORD:?Missing production Postgres password}"
@@ -382,6 +391,7 @@ jobs:
           echo "Writing active Nginx config: $ACTIVE_NGINX_CONF"
 
           CERT_DIR="/etc/letsencrypt/live/$PRIMARY_SERVER_NAME"
+          OKTAAVSM_CERT_DIR="/etc/letsencrypt/live/oktaavsm.xyz"
           SSL_OPTIONS="/etc/letsencrypt/options-ssl-nginx.conf"
           SSL_DHPARAM="/etc/letsencrypt/ssl-dhparams.pem"
           TMP_CONF="$APP_DIR/nginx.$INACTIVE_SLOT.conf"
@@ -398,24 +408,38 @@ jobs:
               SSL_DHPARAM_LINE="ssl_dhparam $SSL_DHPARAM;"
             fi
 
+            PRIMARY_CERT_DIR="$CERT_DIR"
+            if [ -f "$OKTAAVSM_CERT_DIR/fullchain.pem" ]; then
+              PRIMARY_CERT_DIR="$OKTAAVSM_CERT_DIR"
+            fi
+
             cat > "$TMP_CONF" <<NGINX
           server {
             listen 80;
             server_name $SERVER_NAMES;
-            return 301 https://oktaavsm.xyz\$request_uri;
+
+            location ^~ /.well-known/acme-challenge/ {
+              root /var/www/certbot;
+              default_type "text/plain";
+              try_files \$uri =404;
+            }
+
+            location / {
+              return 301 https://oktaavsm.xyz\$request_uri;
+            }
           }
 
           server {
             listen 443 ssl http2;
-            server_name $SERVER_NAMES;
+            server_name oktaavsm.xyz www.oktaavsm.xyz;
             client_max_body_size ${MAX_UPLOAD_MB}m;
 
-            ssl_certificate $CERT_DIR/fullchain.pem;
-            ssl_certificate_key $CERT_DIR/privkey.pem;
+            ssl_certificate $PRIMARY_CERT_DIR/fullchain.pem;
+            ssl_certificate_key $PRIMARY_CERT_DIR/privkey.pem;
             $INCLUDE_SSL_OPTIONS
             $SSL_DHPARAM_LINE
 
-            if (\$host ~* ^(www\.)?muelsm\.site\$|^www\.oktaavsm\.xyz\$) {
+            if (\$host ~* ^www\.oktaavsm\.xyz\$) {
               return 301 https://oktaavsm.xyz\$request_uri;
             }
 
@@ -447,6 +471,23 @@ jobs:
             }
           }
           NGINX
+
+            if [ -f "$CERT_DIR/fullchain.pem" ] && [ "$PRIMARY_SERVER_NAME" != "oktaavsm.xyz" ]; then
+              cat >> "$TMP_CONF" <<NGINX
+
+          server {
+            listen 443 ssl http2;
+            server_name muelsm.site www.muelsm.site;
+
+            ssl_certificate $CERT_DIR/fullchain.pem;
+            ssl_certificate_key $CERT_DIR/privkey.pem;
+            $INCLUDE_SSL_OPTIONS
+            $SSL_DHPARAM_LINE
+
+            return 301 https://oktaavsm.xyz\$request_uri;
+          }
+          NGINX
+            fi
           else
             cat > "$TMP_CONF" <<NGINX
           server {

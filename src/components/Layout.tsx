@@ -87,11 +87,14 @@ export function Layout() {
       descMeta.content = matched.description;
     }
 
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (canonical) {
-      const cleanPath = location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
-      canonical.href = `${SITE_URL}${cleanPath}`;
+    const cleanPath = location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, "");
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
     }
+    canonical.href = `${SITE_URL}${cleanPath}`;
   }, [location.pathname]);
 
   useEffect(() => {
